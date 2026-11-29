@@ -33,12 +33,6 @@ They work exactly like [`BGP`](<#FF47 — BGP (Non-CGB Mode only): BG palette da
 
 The GBC provides 8 palettes for the background (and Window), and 8 for OBJs; they are selected via the [attribute maps](<#BG Map Attributes (CGB Mode only)>) and [OAM attributes](<#Byte 3 — Attributes/Flags>) respectively.
 
-:::tip NOTE
-
-All background colors are initialized as white [by the boot ROM](<#Power-Up Sequence>).
-
-:::
-
 Colors on the Game Boy Color are stored as RGB555, meaning a single color is composed of three 5-bit components, one for each of red, green, and blue.
 Each 15-bit color occupies the lower part of a 16-bit word[^bit15]:
 
@@ -87,6 +81,12 @@ Reads, however, never trigger auto-increment.
 
 This register behaves normally in Non-CGB Mode, however auto-increment is disabled.
 
+:::tip
+
+All background colors are initialized as white [by the boot ROM](<#Power-Up Sequence>).
+
+:::
+
 ### FF6A–FF6B — `OBPI`, `OBPD` (CGB Mode only): OBJ palette index, OBJ palette data
 
 *Historically known as `OCPS` and `OCPD` respectively.*
@@ -95,7 +95,7 @@ These registers function exactly like BGPI and BGPD respectively; the 64 bytes o
 
 Note that while 4 colors are stored per OBJ palette, color #0 is never used, as it's always transparent. It's thus fine to write garbage values, or even leave it uninitialized.
 
-:::tip NOTE
+:::important
 
 In CGB mode, the boot ROM leaves all object colors uninitialized (and thus somewhat random/unreliable), aside from setting the first byte of OBJ0 color #0 to $00, which is unused.
 
@@ -133,7 +133,7 @@ the screen under obscure viewing angles), unfortunately, these
 intensities are regularly used by most existing CGB games for medium and
 darker colors.
 
-:::tip WORKAROUND
+:::tip Workaround
 
 Newer CGB games may avoid this effect by changing palette data when
 [detecting GBA hardware]).
