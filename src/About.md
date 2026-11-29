@@ -19,6 +19,8 @@ There is a [Discord chat](https://gbdev.io/chat) dedicated to the gbdev communit
 
 Finally, you can also contact us and send patches via email: `pandocs (at) gbdev.io`.
 
+<div class=no-print>
+	
 ## Using this document
 
 In the top navigation bar, you will find a series of icons.
@@ -32,5 +34,7 @@ You can search anywhere by pressing <kbd>s</kbd> on your keyboard or clicking th
 The <i class="fa-solid fa-pencil"></i> icon allows you to suggest an edit on the current page by directly opening the source file in the git repository.
 
 The whole document is also available as a [single page](./single.md) and as a [PDF](pandocs.pdf), e.g. for offline reading.
+
+</div>
 
 <br><br>
