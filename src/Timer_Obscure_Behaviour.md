@@ -1,8 +1,8 @@
 # Timer obscure behaviour
 
-:::tip System counter
+:::important System counter
 
-DIV is just the visible part of the **system counter**.
+`DIV` is just the visible part of the **system counter**.
 
 The **system counter** is constantly incrementing every M-cycle, unless the CPU is in [STOP mode](<#Using the STOP Instruction>).
 

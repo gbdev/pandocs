@@ -1,11 +1,9 @@
 # Timer and Divider Registers
 
-:::tip NOTE
+:::note Disambiguation
 
-The Timer described below is the built-in timer in the Game Boy. It has
-nothing to do with the MBC3s battery buffered Real Time Clock - that\'s
-a completely different thing, described in
-[Memory Bank Controllers](#MBCs).
+The Timer described below is the built-in timer in the Game Boy.
+It has nothing to do with [the MBC3's battery-backed Real Time Clock](<MBC3.md#Clock Counter Registers>).
 
 :::
 
