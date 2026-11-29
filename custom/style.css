@@ -192,3 +192,8 @@ p, .table-wrapper {
 @page {
   size: A4;
 }
+@media print {
+	.no-print {
+		display: none;
+	}
+}
