@@ -37,9 +37,10 @@ button {
 }
 
 table {
-  font-feature-settings: "tnum", /* Tabular numbers */ "ss01",
-    /* Alternate (Open) digits */ "ss02", /* Disambiguation gliphs */ "case";
-  /* Case alternates */
+  font-feature-settings: "tnum", /* Tabular numbers */
+                         "ss01", /* Alternate (Open) digits */
+                         "ss02", /* Disambiguation gliphs */
+                         "case"; /* Case alternates */
 }
 th {
   text-align: center;
