@@ -1,5 +1,5 @@
 <!-- Do not put any blank lines, or all hell will break loose! -->
-<svg viewBox="55 99 530 390" preserveAspectRatio="xMidYMid meet">
+<svg class="diagram" viewBox="55 99 530 390" preserveAspectRatio="xMidYMid meet">
   <defs>
     <style><![CDATA[
       #dsg { font-size: 1em; }
