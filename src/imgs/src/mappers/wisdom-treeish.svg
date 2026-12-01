@@ -1,4 +1,4 @@
-<svg viewBox="5 4 90 98">
+<svg class="diagram" viewBox="5 4 90 98">
 	<rect class="gb-addr" x="7"  y="99" width="2" height="3"/><polyline class="gb-addr" points=" 8,99  8,28 70,28 70,32 68,32"/>
 	<rect class="gb-addr" x="10" y="99" width="2" height="3"/><polyline class="gb-addr" points="11,99 11,96 16,96 16,41 32,41"/>
 	<rect class="gb-addr" x="13" y="99" width="2" height="3"/><polyline class="gb-addr" points="14,99 14,97 17,97 17,44 32,44"/>

@@ -1,4 +1,4 @@
-<svg viewBox="5 7 90 92.95">
+<svg class="diagram" viewBox="5 7 90 92.95">
 	<defs>
 		<style type="text/css"><![CDATA[
 			rect {
@@ -20,7 +20,7 @@
 			.read       { stroke: #283; }
 			.write      { stroke: #cb4; }
 			.data       { stroke: #6ce; }
-			polyline, line, path, rect {
+			polyline, line, :where(.diagram) path, rect {
 				fill: none;
 				stroke: var(--fg, #000);
 				stroke-width: .25px;
