@@ -52,7 +52,7 @@ Attraction Disable disables this animation.
 ## SGB Command $0E — ICON_EN
 
 Used to enable/disable ICON function. Possibly meant to enable/disable
-SGB/SNES popup menues which might otherwise activated during Game Boy
+SGB/SNES popup menus which might otherwise activated during Game Boy
 game play. By default all functions are enabled (0).
 
 ```

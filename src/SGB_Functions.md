@@ -62,7 +62,7 @@ A border can be much more colorful than the game screen, as it uses 4 bits per p
 
 ## Multiple Joypads
 
-Up to four joypads can be conected to the SNES, and SGB software may
+Up to four joypads can be connected to the SNES, and SGB software may
 read-out each of these joypads separately, allowing up to four players
 to play the same game simultaneously. Unlike for multiplayer handheld
 games, this requires only one game cartridge and only one SGB/SNES, and
