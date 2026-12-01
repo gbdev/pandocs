@@ -123,7 +123,7 @@ cp build/highlight.min.js ../pandocs/theme/highlight.js
 ```
 .
 ├── .github/
-│   ├── worflows/
+│   ├── workflows/
 │   │   └── ...
 │   └── ...
 ├── custom/

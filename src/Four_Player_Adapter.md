@@ -291,7 +291,7 @@ packet where all the bytes are set to \$FF. This is the indicator that connected
 Game Boys should use for when to switch back to ping phase.
 
 To avoid false positives the Game Boys should only perform a switch to ping after
-receving an entire packet of consecutive \$FF bytes. For example, if the SIZE
+receiving an entire packet of consecutive \$FF bytes. For example, if the SIZE
 setting is 3 then the total packet size is 12 bytes (3×4), which will be the
 number of consecutive \$FF bytes to require from the DMG-07 to indicate a switch.
 

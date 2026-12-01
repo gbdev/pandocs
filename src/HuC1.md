@@ -17,7 +17,7 @@ Address range | Feature
 ### 0000–1FFF — IR Select \[write-only\]
 
 Most MBCs can disable the cartridge RAM to prevent accidental writes.
-HuC1 doesn’t do this. Instead, this register swtiches the $A000–BFFF
+HuC1 doesn’t do this. Instead, this register switches the $A000–BFFF
 region between “RAM mode” and “IR mode” (described below). Write $0E to
 switch to IR mode, or anything else to switch to RAM mode.
 

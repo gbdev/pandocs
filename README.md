@@ -2,7 +2,7 @@
 
 "Pan Docs" is a document started in early 1995, considered the single most comprehensive technical reference to Game Boy available to the public.
 
-This git repository hosts a renewed version of it, mantained in the Markdown format and enjoying renewed community attention.
+This git repository hosts a renewed version of it, maintained in the Markdown format and enjoying renewed community attention.
 
 Go to [gbdev.io/pandocs](https://gbdev.io/pandocs) to read the document.
 
