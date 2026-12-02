@@ -57,12 +57,12 @@ Here is an example; `SYS` represents the lower 8 bits of the system counter, and
 
 </figcaption>
 
-M-cycle |    |    ||<var>A</var>|<var>B</var>||&#8203;
---------|----|----|----|--------|----|----|---
-`SYS`   | 2B | 2C | 2D |   2E   | 2F | 30 | 31
-`TIMA`  | FE | FF | FF | **00** | 23 | 24 | 24
-`TMA`   | 23 | 23 | 23 |   23   | 23 | 23 | 23
-`IF`    | E0 | E0 | E0 | **E0** | E4 | E4 | E4
+M-cycle |    |    |    |    ||<var>A</var>|<var>B</var>|&#8203;
+--------|----|----|----|----|----|--------|----|----
+`SYS`   | 2B | 2C | 2D | 2E | 2F |   30   | 31 | 32
+`TIMA`  | FE | FF | FF | FF | FF | **00** | 23 | 23
+`TMA`   | 23 | 23 | 23 | 23 | 23 |   23   | 23 | 23
+`IF`    | E0 | E0 | E0 | E0 | E0 | **E0** | E4 | E4
 
 </figure>
 
