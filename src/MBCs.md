@@ -11,6 +11,19 @@ specified in the byte at $0147 of the ROM, as described
 [in the cartridge header](<#0147 — Cartridge type>).  Several MBC
 types are available:
 
+- [No MBC](./nombc.md): small games of not more than 32 KiB ROM, with no bank switching.
+- [MBC1](./MBC1.md): the first MBC chip for the Game Boy, up to 2 MiB ROM and/or 32 KiB RAM.
+- [MBC2](./MBC2.md): up to 256 KiB ROM and 512×4 bits of built-in RAM.
+- [MBC3](./MBC3.md): up to 2 MiB ROM and 32 KiB RAM, with a built-in real-time clock.
+- [MBC5](./MBC5.md): up to 8 MiB ROM, guaranteed to work with GBC Double Speed mode.
+- [MBC6](./MBC6.md): used in one game, Net de Get: Minigame @ 100, with a flash memory chip.
+- [MBC7](./MBC7.md): contains a 2-axis accelerometer and a 256 byte EEPROM.
+- [MMM01](./MMM01.md): a mapper for multi-game compilation cartridges.
+- [M161](./M161.md): a simple multi-cart mapper by Mani.
+- [HuC1](./HuC1.md): by Hudson Soft, with ROM and RAM banking and infrared communication.
+- [HuC-3](./HuC3.md): by Hudson Soft, with a real-time clock, speaker, and infrared communication.
+- [Other MBCs](./othermbc.md): MBC1M, EMS, Wisdom Tree and other mappers.
+
 ## MBC Timing Issues
 
 Among Nintendo MBCs, only the MBC5 is guaranteed by Nintendo to support
