@@ -3,9 +3,10 @@
 tl;dr:
 > The PPU is a bunch of state machines, and the APU is a bunch of counters.
 
-<!-- Styles in <svg> tags apply to the whole page, and we have two on this one. Hoist this to be less confusing. -->
+<!-- Styles in <svg> tags apply to the whole page, and we have two on this one. Hoist this to be less confusing.
+     Scope generic selectors to the diagrams, or they also hit mdBook's inline SVG icons (`:where()` keeps specificity unchanged). -->
 <style>
-  svg * {
+  svg:where(.diagram) * {
     stroke: var(--fg);
     fill: none;
   }
