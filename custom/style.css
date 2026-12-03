@@ -70,91 +70,29 @@ code {
   /* equals -2% */
 }
 
-.box {
-  margin: 20px 0;
-  padding: 1.6px 20px;
-  border-left-width: 0.75rem;
-  border-left-style: solid;
-}
-
-.box > .box-title {
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.tip-box {
-  border-color: #42b983;
-  background-color: var(--quote-bg);
-}
-
-.warning-box {
-  border-left-color: var(--c-warning);
-  background-color: rgba(255, 229, 100, 0.2);
-  color: var(--c-warning-text);
-}
-
-.warning-box > .box-title {
-  color: var(--c-warning-title);
-}
-
-.danger-box {
-    border-left-color: var(--c-danger);
-    background-color: rgba(255, 0, 0, .15);
-    color: var(--c-danger-text);
-}
-
-.danger-box > .box-title {
-    color: var(--c-danger-title);
-}
-
 .spacer {
   width: 100%;
   height: 3px;
   margin: 25px 0px 25px 0px;
 }
 
-/* Global CSS variables */
 
 :root {
     /* (Override) workaround to get hover+active sidebar links on normal links blue */
     --sidebar-active: var(--links);
-    /* Warning boxes base styling */
-    --c-warning: #e7c000;
-    --c-warning-bg: #fffae3;
-    --c-warning-title: #ad9000;
-    /* Danger boxes base styling */
-    --c-danger: #cc0000;
-    --c-danger-text: #660000;
-    --c-danger-title: #990000;
 }
 
-/* Theme-wide CSS variables */
 
-.ayu {
-    --c-warning-text: #eac100;
-    --c-danger-text: #ff2929;
-    --c-danger-title: #dc0000;
+/* Avoid our custom SVG styles applying to admonition icons. */
+.blockquote-tag-title > svg * {
+	stroke: none;
+	fill: currentColor;
+}
+/* Avoid a weird margin at the top of blockquotes without a title. */
+.blockquote-tag > :first-child {
+	margin-block-start: 2px;
 }
 
-.coal {
-    --c-warning-text: #eac100;
-    --c-danger-text: #ff2929;
-    --c-danger-title: #dc0000;
-}
-
-.light {
-  --c-warning-text: #746000;
-}
-
-.navy {
-    --c-warning-text: #eac100;
-    --c-danger-text: #ff2929;
-    --c-danger-title: #dc0000;
-}
-
-.rust {
-  --c-warning-text: #ad8e00;
-}
 
 /* Avoid text being squished too much in fractions */
 math[display="block"], mfrac {
