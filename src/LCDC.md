@@ -25,14 +25,11 @@ This bit controls whether the LCD is on and the PPU is active. Setting
 it to 0 turns both off, which grants immediate and full access to VRAM,
 OAM, etc.
 
-:::caution CAUTION
+:::caution LCD power-off safety
 
-Stopping LCD operation (Bit 7 from 1 to 0) may be performed
-during VBlank ONLY, disabling the display outside
-of the VBlank period may damage the hardware by burning in a black
-horizontal line similar to that which appears when the GB is turned off.
-This appears to be a serious issue. Nintendo is reported to reject any
-games not following this rule.
+Disabling the LCD (bit 7 going from `1` to `0`) outside of VBlank can damage it by burning in a black horizontal line similar to that which appears when the GB is turned off.
+
+This appears to be a serious issue; Nintendo was reported to reject any games not following this rule.
 
 :::
 

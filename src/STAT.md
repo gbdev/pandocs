@@ -1,6 +1,6 @@
 # LCD Status Registers
 
-:::tip TERMINOLOGY
+:::note Terminology
 
 A *dot* is the shortest period over which the PPU can output one pixel: is it equivalent to 1 T-cycle on DMG or on CGB Normal Speed mode or 2 T-cycles on CGB Double Speed mode. On each dot during mode 3, either the PPU outputs a pixel or the fetcher is stalling the [FIFOs](<#Pixel FIFO>).
 

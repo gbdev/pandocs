@@ -88,7 +88,7 @@ value to address $YYXX, where $YY is in the range $00-$7F.
 
 ## Magic values for detection of multicarts in emulators
 
-:::tip proposal
+:::note Proposal
 
 The following information should not be considered a universally adopted
 standard, but it's instead just a proposed solution. Actual adoption may vary.

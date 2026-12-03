@@ -3,12 +3,11 @@
 The Game Boy outputs graphics to a 160×144 pixel LCD, using a quite complex
 mechanism to facilitate rendering.
 
-:::warning Terminology
+:::important Terminology
 
-Sprites/graphics terminology can vary a lot among different platforms, consoles,
-users and communities. You may be familiar with slightly different definitions.
-Keep also in mind that some definitions refer to lower (hardware) tools
-and some others to higher abstractions concepts.
+Sprite/graphics terminology can vary a lot among different platforms, consoles, users, and communities.
+You may be familiar with slightly different definitions.
+Keep also in mind that some definitions refer to lower-level (hardware) tools, and some others to concepts from higher-level abstractions.
 
 :::
 
@@ -69,11 +68,10 @@ it's impractical for objects that need to move separately, such as the player.
 The _objects_ layer is designed to fill this gap: _objects_ are made of 1 or 2 stacked tiles (8×8 or 8×16 pixels)
 and can be displayed anywhere on the screen.
 
-:::tip NOTE
+:::note “Sprite”
 
-Several objects can be combined (they can be called _metasprites_) to draw
-a larger graphical element, usually called "sprite". Originally, the term "sprites"
-referred to fixed-sized objects composited together, by hardware, with a background.
+Several objects can be combined (they can be called _metasprites_) to draw a larger graphical element, usually called "sprite".
+Originally, the term "sprite" referred to fixed-sized objects composited together, by hardware, with a background.
 Use of the term has since become more general.
 
 :::
