@@ -99,5 +99,5 @@ TODO: what state does the boot ROM leave them at?
 [gdma_cont]: https://github.com/LIJI32/SameSuite/blob/f15645fb049a47ea235f6d2c9a033e72d8087901/dma/gbc_dma_cont.asm
 [`VBK`]: <#FF4F — VBK (CGB Mode only): VRAM bank>
 [halted]: <#Using the HALT Instruction>
-[current CPU speed]: <#FF4D — KEY1/SPD (CGB Mode only): Prepare speed switch>
+[current CPU speed]: <#FF4D — SPD (CGB Mode only): Prepare speed switch>
 [interrupt]: #Interrupts
