@@ -34,7 +34,7 @@ active.
 
 When having enabled multiple controllers by `MLT_REQ`, data for each
 joypad can be read out through [the `JOYP` register](<#FF00 — JOYP: Joypad>) as follows: First
-set P14 and P15 both HIGH (deselect both Buttons and Cursor keys), you
+deselect both Buttons and Cursor keys, you
 can now read the lower 4 bits of `JOYP`, which indicate the joypad ID for
 the following joypad input:
 
