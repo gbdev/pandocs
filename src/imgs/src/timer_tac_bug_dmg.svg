@@ -1,19 +1,6 @@
 <!-- Do not put any blank lines, or Markdown processing will break! -->
-<svg viewBox="80 20 480 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<svg class="diagram" viewBox="80 20 480 300" xmlns="http://www.w3.org/2000/svg">
 	<defs>
-		<style type="text/css"><![CDATA[
-			text { fill: var(--fg, #000); dominant-baseline: middle; }
-			.small { font-size: .75em; }
-			.centered { text-anchor: middle; }
-			.right    { text-anchor: end; }
-			rect, polyline, line, circle { stroke: var(--fg, #000); fill: none; }
-			#arrow-head                  { stroke: none;            fill: var(--fg, #000); }
-			polygon, .reg                { stroke: var(--fg, #000); fill: var(--quote-bg, #ccc); }
-			.inverted                    { stroke: var(--bg, #fff); fill: var(--bg, #fff); }
-			.placeholder               { stroke-dasharray: 5 3 2 0; fill: #40ffff30; }
-			.event     { fill: #00ff0020; }
-			.mux       { fill: #10e8e850; }
-		]]></style>
 		<polygon points="0,0 8,-4 8,4" id="arrow-head"/>
 		<g id="reg">
 			<polygon points="-80,0 -40,-20 40,-20 80,0"/>

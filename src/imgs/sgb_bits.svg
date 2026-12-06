@@ -1,13 +1,13 @@
 <!-- Do not put any blank lines, or Markdown parsing will break! -->
-<svg viewBox="0 0 455 120" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<svg class="diagram" viewBox="0 0 455 120" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style type="text/css"><![CDATA[
       text { fill: var(--fg); dominant-baseline: middle; }
       .centered { text-anchor: middle; }
       .right    { text-anchor: end; }
-      path { fill: none; stroke: var(--fg); }
-      line { fill: none; stroke: var(--inline-code-color); stroke-dasharray: 1 1; opacity: 50%; }
-      line:nth-child(4n+1) { opacity: 80%; }
+      .diagram > path { fill: none; stroke: var(--fg); }
+      .diagram line { fill: none; stroke: var(--inline-code-color); stroke-dasharray: 1 1; opacity: 50%; }
+      .diagram line:nth-child(4n+1) { opacity: 80%; }
     ]]></style>
   </defs>
   <g>

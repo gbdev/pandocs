@@ -1,5 +1,5 @@
 <!-- Do not put any blank lines, or all hell will break loose! -->
-<svg viewBox="55 99 530 390" preserveAspectRatio="xMidYMid meet">
+<svg class="diagram" viewBox="55 99 530 390" preserveAspectRatio="xMidYMid meet">
   <defs>
     <style><![CDATA[
       #dsg { font-size: 1em; }
@@ -8,7 +8,7 @@
       .misc_data { stroke: #a4269c; fill: #a4269c; }
       .dac_ena   { stroke: #ffa700; fill: #ffa700; }
       .ch_active { stroke: #17cc00; fill: #17cc00; }
-      .opa50 { opacity: .5; }
+      .opa50 { opacity: .5; fill: none; }
       .fill50 { fill: var(--fg, #000); fill-opacity: .5; }
       .tabnum { font-feature-settings: "tnum"; }
       rect.legend { width: 5px; height: 5px; }

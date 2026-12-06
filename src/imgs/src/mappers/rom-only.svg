@@ -1,36 +1,4 @@
-<svg viewBox="5 7 90 92.95">
-	<defs>
-		<style type="text/css"><![CDATA[
-			rect {
-				stroke: var(--fg, #000);
-			}
-			text {
-				fill: var(--fg, #000);
-				font-size: 7px;
-				dominant-baseline: middle;
-				text-anchor: middle;
-			}
-			.left  { text-anchor: start; }
-			.right { text-anchor: end; }
-			.label { stroke: var(--bg); stroke-width: .1px; }
-			.small   { font-size: 5px; }
-			.smaller { font-size: 3px; }
-			.gb-addr    { stroke: #e67; }
-			.extra-addr { stroke: #a37; }
-			.read       { stroke: #283; }
-			.write      { stroke: #cb4; }
-			.data       { stroke: #6ce; }
-			polyline, line, path, rect {
-				fill: none;
-				stroke: var(--fg, #000);
-				stroke-width: .25px;
-			}
-			rect { stroke-width: .5px; }
-			.thick { stroke-width: 1px; }
-			.dashed { stroke-dasharray: 1; }
-			.ghost { stroke-opacity: .7; }
-		]]></style>
-	</defs>
+<svg class="diagram" viewBox="5 7 90 92.95">
 	<rect class="gb-addr" x="7"  y="97" width="2" height="3"/><polyline class="gb-addr" points=" 8,97  8,8  70,8  70,12 68,12"/>
 	<rect class="gb-addr" x="10" y="97" width="2" height="3"/><polyline class="gb-addr" points="11,97 11,70 16,70 16,12 32,12"/>
 	<rect class="gb-addr" x="13" y="97" width="2" height="3"/><polyline class="gb-addr" points="14,97 14,71 17,71 17,15 32,15"/>

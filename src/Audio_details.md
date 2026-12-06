@@ -3,26 +3,22 @@
 tl;dr:
 > The PPU is a bunch of state machines, and the APU is a bunch of counters.
 
-<!-- Styles in <svg> tags apply to the whole page, and we have two on this one. Hoist this to be less confusing. -->
+<!-- Hoist styles shared by this page's two diagrams -->
 <style>
-  svg * {
-    stroke: var(--fg);
-    fill: none;
-  }
-  svg > polygon, use, text { fill: var(--fg); }
-  text {
+  .diagram > * { stroke: var(--fg); }
+  .diagram > polygon, svg > use, .diagram > text { fill: var(--fg); }
+  .diagram > text {
     stroke: none;
     dominant-baseline: middle;
     font-size: .6em;
   }
   .centered { text-anchor: middle; }
   .right    { text-anchor: end; }
-  polyline[class], path[class] { fill: none; }
+  .diagram > polyline, .diagram > path, .diagram > rect:not([class]) { fill: none; }
 </style>
 
 <figure>
 {{#include imgs/src/apu_detailed.svg:2:}}
-
 <figcaption>Source: Lior "LIJI32" Halphon</figcaption>
 </figure>
 

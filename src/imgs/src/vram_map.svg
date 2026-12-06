@@ -102,14 +102,14 @@
 			<use x="0" y="186" href="#map_row" onmouseenter="mapY(31)"/>
 		</g>
 		<style type="text/css">
-			text { fill: var(--fg, #000); dominant-baseline: middle; font-feature-settings: "tnum"; }
-			.descr { fill: var(--inline-code-color, #310); }
-			.centered { text-anchor: middle; }
-			.right    { text-anchor: end; }
+			#vram_map text { fill: var(--fg, #000); dominant-baseline: middle; font-feature-settings: "tnum"; }
+			  #vram_map .descr { fill: var(--inline-code-color, #310); }
+			  #vram_map .centered { text-anchor: middle; }
+			  #vram_map .right    { text-anchor: end; }
 			rect { stroke: var(--fg, #000); fill: var(--bg, #fff); }
-			#tile:hover, #entry:hover { fill: var(--icons, #777); }
-			.block { stroke-width: 4; }
-			.hover + * { display: none; }  .hover:hover + * { display: initial; }
+			  #tile:hover, #entry:hover { fill: var(--icons, #777); }
+			  .block { stroke-width: 4; }
+			#vram_map .hover + * { display: none; }  #vram_map .hover:hover + * { display: initial; }
 		</style>
 	</defs>
 	<text x="90" y="20"  class="right">$8000</text>

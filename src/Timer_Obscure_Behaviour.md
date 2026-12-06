@@ -8,6 +8,24 @@ The **system counter** is constantly incrementing every M-cycle, unless the CPU 
 
 :::
 
+<style>
+	text { fill: var(--fg, #000); dominant-baseline: middle; }
+	.small { font-size: .75em; }
+	.centered { text-anchor: middle; }
+	.right    { text-anchor: end; }
+	.diagram path,
+	.diagram circle,
+	.diagram rect, #reg rect,
+	.diagram line,
+	.diagram polyline                             { stroke: var(--fg, #000); fill: none; }
+	#arrow-head                                   { stroke: none;            fill: var(--fg, #000); }
+	.diagram polygon, #reg polygon, .diagram .reg { stroke: var(--fg, #000); fill: var(--quote-bg, #ccc); }
+	.diagram .inverted                            { stroke: var(--bg, #fff); fill: var(--bg, #fff); }
+	.diagram .placeholder               { fill: #40ffff30; stroke-dasharray: 5 3 2 0; }
+	circle.event, polygon.event, #event { fill: #00ff0020; stroke: var(--fg, #000); }
+	polygon.mux                         { fill: #10e8e850; }
+</style>
+
 ## Timer Global Circuit
 
 {{#include imgs/src/timer_simplified.svg:2:}}
