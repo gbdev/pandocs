@@ -8,37 +8,40 @@ Start       | End       | Description                                           
 4000        | 7FFF      | 16 KiB ROM Bank 01–NN                                            | From cartridge, switchable bank via [mapper](#MBCs) (if any)
 8000        | 9FFF      | 8 KiB Video RAM (VRAM)                                           | In CGB mode, switchable bank 0/1
 A000        | BFFF      | 8 KiB External RAM                                               | From cartridge, switchable bank if any
-C000        | CFFF      | 4 KiB Work RAM (WRAM)                                            |
-D000        | DFFF      | 4 KiB Work RAM (WRAM)                                            | In CGB mode, switchable bank 1–7
+C000        | CFFF      | 4 KiB Work RAM (WRAM0)                                           |
+D000        | DFFF      | 4 KiB Work RAM (WRAMX)                                           | In CGB mode, switchable bank 1–7
 E000        | FDFF      | [Echo RAM](<#Echo RAM>) (mirror of C000–DDFF)                    | Nintendo says use of this area is prohibited.
 FE00        | FE9F      | [Object attribute memory (OAM)](<#Object Attribute Memory (OAM)>) |
-FEA0        | FEFF      | [Not Usable](<#FEA0–FEFF range>)                                 | Nintendo says use of this area is prohibited.
-FF00        | FF7F      | [I/O Registers](<#I/O Ranges>)                                   |
+FEA0        | FEFF      | [Not usable](<#FEA0–FEFF range>)                                 | Nintendo says use of this area is prohibited.
+FF00        | FF7F      | [I/O Registers](<#I/O registers>)                                |
 FF80        | FFFE      | High RAM (HRAM)                                                  |
 FFFF        | FFFF      | [Interrupt](#Interrupts) Enable register (IE)                    |
 
-## I/O Ranges
+## I/O registers
 
-The Game Boy uses the following I/O ranges:
+The address range \$FF00–FF7F contains the following (groups of) registers:
 
-Start   | End     | First appeared | Purpose
---------|---------|----------------|-------------
-$FF00   |         |       DMG      | [Joypad input](<#FF00 — JOYP: Joypad>)
-$FF01   |  $FF02  |       DMG      | [Serial transfer](<#Serial Data Transfer (Link Cable)>)
-$FF04   |  $FF07  |       DMG      | [Timer and divider](<#Timer and Divider Registers>)
-$FF0F   |         |       DMG      | [Interrupts](<#FF0F — IF: Interrupt flag>)
-$FF10   |  $FF26  |       DMG      | [Audio](<#Audio Registers>)
-$FF30   |  $FF3F  |       DMG      | [Wave pattern](<#FF30–FF3F — Wave pattern RAM>)
-$FF40   |  $FF4B  |       DMG      | LCD [Control](<#FF40 — LCDC: LCD control>), [Status](<#FF41 — STAT: LCD status>), [Position, Scrolling](<#Viewport position (Scrolling)>), and [Palettes](<Palettes.md#Palettes>)
-$FF46   |         |       DMG      | [OAM DMA transfer](<#OAM DMA Transfer>)
-$FF4C   |  $FF4D  |       CGB      | [`SYS`](<#FF4C — SYS (CGB Mode only): CPU mode select>) and [`SPD`](<#FF4D — SPD (CGB Mode only): Prepare speed switch>)
-$FF4F   |         |       CGB      | [VRAM Bank Select](<#FF4F — VBK (CGB Mode only): VRAM bank>)
-$FF50   |         |       DMG      | [Boot ROM mapping control](<#Power-Up Sequence>)
-$FF51   |  $FF55  |       CGB      | [VRAM DMA](<#DMA Transfers to VRAM>)
-$FF56   |         |       CGB      | [IR port](<#FF56 — RP (CGB Mode only): Infrared communications port>)
-$FF68   |  $FF6B  |       CGB      | [BG / OBJ Palettes](<#LCD Color Palettes (CGB only)>)
-$FF6C   |         |       CGB      | [Object priority mode](<#FF6C — OPRI (CGB Mode only): Object priority mode>)
-$FF70   |         |       CGB      | [WRAM Bank Select](<#FF70 — WBK (CGB Mode only): WRAM bank>)
+Start   | End    | First appeared | Group
+-------:|:-------|:--------------:|-------------
+ \$FF00 |        |       DMG      | [Joypad input](<#FF00 — JOYP: Joypad>)
+ \$FF01 | \$FF02 |       DMG      | [Serial transfer](<#Serial Data Transfer (Link Cable)>)
+ \$FF04 | \$FF07 |       DMG      | [Timer and divider](<#Timer and Divider Registers>)
+ \$FF0F |        |       DMG      | [Interrupts](<#FF0F — IF: Interrupt flag>)
+ \$FF10 | \$FF26 |       DMG      | [Audio](<#Audio Registers>)
+ \$FF30 | \$FF3F |       DMG      | [Wave pattern](<#FF30–FF3F — Wave pattern RAM>)
+ \$FF40 | \$FF4B |       DMG      | LCD [control](<#LCD Control>), [status](<#LCD Status Registers>), [scrolling](<#Viewport position (Scrolling)>), [window](<#Window behavior>), and [DMG palettes](<#LCD Monochrome Palettes>)
+ \$FF46 |        |       DMG      | [OAM DMA transfer](<#OAM DMA Transfer>)
+ \$FF4C | \$FF4D |       CGB      | [`SYS`](<#FF4C — SYS (CGB Mode only): CPU mode select>) and [`SPD`](<#FF4D — SPD (CGB Mode only): Prepare speed switch>)
+ \$FF4F |        |       CGB      | [VRAM bank select](<#FF4F — VBK (CGB Mode only): VRAM bank>)
+ \$FF50 |        |       DMG      | [Boot ROM mapping control](<#Power-Up Sequence>)
+ \$FF51 | \$FF55 |       CGB      | [VRAM DMA](<#DMA Transfers to VRAM>)
+ \$FF56 |        |       CGB      | [IR port](<#FF56 — RP (CGB Mode only): Infrared communications port>)
+ \$FF68 | \$FF6B |       CGB      | [BG / OBJ palettes](<#LCD Color Palettes (CGB only)>)
+ \$FF6C |        |       CGB      | [Object priority mode](<#FF6C — OPRI (CGB Mode only): Object priority mode>)
+ \$FF70 |        |       CGB      | [WRAM bank select](<#FF70 — WBK (CGB Mode only): WRAM bank>)
+ \$FF72 | \$FF75 |       CGB      | [Undocumented registers](<#Undocumented registers>)
+ 
+Reads from any address not listed here will return \$FF, and writes will be ignored.
 
 ## VRAM memory map
 
