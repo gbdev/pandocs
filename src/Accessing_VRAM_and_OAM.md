@@ -1,18 +1,19 @@
 
 # Accessing VRAM and OAM
 
-:::warning Warning
+To [draw the screen], the PPU must read from [VRAM] (and [CRAM] on GBC) and [OAM] continuously; since only one component can access a given memory area at a time, the CPU becomes unable to access them, or "locked out", during some rendering phases:
 
-When the PPU is [drawing the screen](<#Rendering overview>), it is often directly reading from Video Memory (VRAM) and from the Object Attribute Memory (OAM).
-During these periods, the Game Boy CPU cannot access VRAM and OAM.
+- any attempts to write to a locked-out region are ignored (data remains unchanged);
+- any attempts to read from a locked-out region will return undefined values (typically \$FF).
 
-That means that any attempts to write to VRAM or OAM are ignored (data remains unchanged).
-And any attempts to read from VRAM or OAM will return undefined data (typically $FF).
+Thus, the program should verify that VRAM/CRAM/OAM is accessible before actually accessing it; this can be accomplished using the "mode" bits from [STAT].
 
-For this reason the program should verify if VRAM/OAM is accessible before actually reading or writing to it.
-This is usually done by reading the Mode bits from [the STAT Register](<#FF41 — STAT: LCD status>).
-When doing this (as described in the examples below) you should take care that **no interrupts occur between the wait loops and the following memory access**;
-the memory is guaranteed to be accessible only for a few cycles (less than Mode 2's length) just after a wait loop exits.
+:::warning Race condition & interrupts
+
+All of these techniques are inherently vulnerable to [TOCTTOU] bugs: the CPU can only check whether memory is accessible several cycles **before** actually performing the access.
+
+This can be mitigated by relying on [PPU timings] guaranteeing some amount of safe cycles; however, an [interrupt handler] firing during this window would break it!
+This can be avoided by disabling interrupts (but that creates many other issues), or by ensuring that interrupts play nice with such access windows.
 
 :::
 
@@ -82,7 +83,7 @@ cycles after completion of the procedure. If we need to wait for the VBlank peri
 better to skip the whole procedure, and use a STAT interrupt instead. In any case,
 doing a DMA transfer is more efficient than writing to OAM directly.
 
-:::tip NOTE
+:::tip LCD off
 
 While the display is disabled, both VRAM and OAM are accessible.
 The downside is that the screen is blank (white) during this
@@ -90,3 +91,12 @@ period, so disabling the display would be recommended only during
 initialization.
 
 :::
+
+[draw the screen]: <#Rendering overview>
+[VRAM]: <#VRAM memory map>
+[CRAM]: <#LCD Color Palettes (CGB only)>
+[OAM]: <#Object Attribute Memory (OAM)>
+[STAT]: <#FF41 — STAT: LCD status>
+[TOCTTOU]: https://en.wikipedia.org/wiki/Time-of-check_to_time-of-use
+[PPU timings]: <#PPU modes>
+[interrupt handler]: <#Interrupt handling>

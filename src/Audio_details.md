@@ -185,7 +185,7 @@ When CH4 is ticked (at the frequency specified via [`AUD4POLY`](<#FF22 — AUD4P
 
 The LFSR is set to 0 when (re)triggering the channel.
 
-:::tip Lock-up
+:::important Lock-up
 
 If the "active" portion of the LFSR only contains "1" bits, only "1" bits will be generated; this prevents CH4 from ever changing values (until retriggered), essentially silencing it.
 

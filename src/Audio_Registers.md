@@ -158,10 +158,9 @@ This register controls the digital amplitude of the "high" part of the pulse, an
 
 Setting bits 3-7 of this register all to 0 (initial volume = 0, envelope = decreasing) turns the DAC off (and thus, the channel as well), which [may cause an audio pop](<#Mixer>).
 
-:::warning
+:::important
 
-Writes to this register while the channel is on require retriggering it afterwards.
-If the write turns the channel off, retriggering is not necessary (it would do nothing).
+Writes to this register while the channel is on require retriggering it afterwards, except if it turns the channel off, as that happens instantly.
 
 :::
 
@@ -195,7 +194,7 @@ with a resulting tone frequency equal to <math><mfrac><mn>131072</mn><mrow><mn>2
 Period value $740 produces a higher frequency than $500.
 Even though the period value $740 is not four times $500, $740 produces a frequency that is four times that of $500, or two octaves higher, because ($800 - $740) or 192 is one-quarter of ($800 - $500) or 768.
 
-:::warning DELAY
+:::important Delay
 
 Period changes (written to `AUD1LOW` or `AUD1HIGH`) only take effect after the current "sample" ends; see description above.
 ([Source](https://github.com/LIJI32/SameSuite/blob/master/apu/channel_1/channel_1_freq_change.asm))
@@ -306,7 +305,7 @@ with a resulting tone frequency equal to <math><mfrac><mn>65536</mn><mrow><mn>20
 
 Given the same period value, the tone frequency of the wave channel is generally half that of a pulse channel, or one octave lower.
 
-:::warning DELAY
+:::important Delay
 
 Period changes (written to `AUD3LOW` or `AUD3HIGH`) only take effect after the following time wave RAM is read.
 ([Source](https://github.com/LIJI32/SameSuite/blob/master/apu/channel_3/channel_3_freq_change_delay.asm))
@@ -329,13 +328,13 @@ Period changes (written to `AUD3LOW` or `AUD3HIGH`) only take effect after the f
   * Volume is set to contents of `AUD3LEVEL` initial volume.
   * Wave RAM index is reset, but its *not* refilled.
 
-    :::warning RETRIGGERING CAUTION
+    :::warning Retriggering corruption
 
     On monochrome consoles only, retriggering CH3 while it's about to read a byte from wave RAM causes wave RAM to be corrupted in a generally unpredictable manner.
 
     :::
 
-    :::warning PLAYBACK DELAY
+    :::important Playback delay
 
     Triggering the wave channel does not immediately start playing wave RAM; instead, the *last* sample ever read (which is reset to 0 when the APU is off) is output until the channel next reads a sample.
     ([Source](https://github.com/LIJI32/SameSuite/blob/master/apu/channel_3/channel_3_delay.asm))
@@ -352,7 +351,7 @@ Wave RAM is 16 bytes long; each byte holds two "samples", each 4 bits.
 As CH3 plays, it reads wave RAM left to right, upper nibble first.
 That is, $FF30's upper nibble, $FF30's lower nibble, $FF31's upper nibble, and so on.
 
-:::warning ACCESS ORDER
+:::important Access order
 
 When CH3 is started, the first sample read is the one at index *1*, i.e. the lower nibble of the first byte, NOT the upper nibble.
 ([Source](https://github.com/LIJI32/SameSuite/blob/master/apu/channel_3/channel_3_first_sample.asm))

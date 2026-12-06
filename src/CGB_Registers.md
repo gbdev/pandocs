@@ -155,7 +155,7 @@ Even though we can't test its behavior directly we can inspect the disassembly o
 
 #### PGB mode
 
-:::tip Research needed
+:::note Research needed
 
 It has been speculated that setting bit 3 is related to a special mode called "PGB" for controlling the LCD externally.
 
@@ -165,18 +165,8 @@ This mode is not well researched nor documented yet, you are welcome to help [he
 
 ### FF6C — `OPRI` (CGB Mode only): Object priority mode
 
-This register serves as a flag for which object priority mode to use. While
-the DMG prioritizes objects by x-coordinate, the CGB prioritizes them by
-location in OAM. This flag is set by the CGB bios after checking the game's CGB compatibility.
-
-`OPRI` has an effect if a [PGB](<#PGB mode>) value (`0xX8`, `0xXC`) is written to [`SYS`](<#FF4C — SYS (CGB Mode only): CPU mode select>) but STOP hasn't been executed yet, and the write takes effect instantly.
-
-:::warning TO BE VERIFIED
-
-It does not have an effect, at least not an instant effect, if written to during CGB or DMG mode after the boot ROM has been unmapped.
-It is not known if triggering a PSM NMI, which remaps the boot ROM, has an effect on this register's behavior.
-
-:::
+This register serves as a flag for which [object drawing priority] to use.
+This flag is set by the [GBC boot ROM] after checking the game's CGB compatibility; it does not have any effect if written to after the boot ROM is unmapped.
 
 {{#bits 8 >
 	"OPRI" 0:"Priority mode"
@@ -185,6 +175,10 @@ It is not known if triggering a PSM NMI, which remaps the boot ROM, has an effec
 - **Priority mode** (*Read/Write*): `0` = CGB-style priority, `1` = DMG-style priority
 
 (This register always reads \$FF in Non-CGB Mode.)
+
+`OPRI` has an effect if a [PGB](<#PGB mode>) value (`0xX8`, `0xXC`) is written to [`SYS`](<#FF4C — SYS (CGB Mode only): CPU mode select>) but STOP hasn't been executed yet, and the write takes effect instantly.
+
+It is not known if triggering a PSM NMI, which remaps the boot ROM, has an effect on this register's behavior.
 
 ### FF70 — `WBK` (CGB Mode only): WRAM bank
 
@@ -231,3 +225,5 @@ Their initial value is 0.
 [trivia about the colorisation process]: <#GBC Approval Process>
 [left by the boot ROM]: <#CPU registers>
 [LCD differences]: <#RGB Translation by GBAs>
+[GBC boot ROM]: <Power_Up_Sequence.md#Color models (CGB0, CGB, AGB0, AGB)>
+[object drawing priority]: <#Drawing priority>

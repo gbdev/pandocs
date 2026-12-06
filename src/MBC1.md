@@ -111,8 +111,7 @@ The **banking mode** can be:
 - `0` = *simple* (default): 0000–3FFF and A000–BFFF are locked to bank 0 of ROM and SRAM respectively.
 - `1` = *advanced*: 0000–3FFF and A000-BFFF can be bank-switched via the [4000–5FFF register](<#4000–5FFF — RAM Bank Number — or — Upper Bits of ROM Bank Number (Write Only)>).
 
-
-:::tip
+:::note
 
 Technically, the MBC1 has AND gates between the both bank registers and the second-highest bit of the address. This is intended to cause accesses to the 0000–3FFF region (which has that address bit set to 0) to treat both registers as always 0, so that only bank 0 is accessible through this address.
 
