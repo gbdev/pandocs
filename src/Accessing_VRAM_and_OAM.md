@@ -1,7 +1,4 @@
-
-# Accessing VRAM and OAM
-
-:::warning Warning
+# Accessing video memory
 
 When the PPU is [drawing the screen](<#Rendering overview>), it is often directly reading from Video Memory (VRAM) and from the Object Attribute Memory (OAM).
 During these periods, the Game Boy CPU cannot access VRAM and OAM.
@@ -14,32 +11,120 @@ This is usually done by reading the Mode bits from [the STAT Register](<#FF41 �
 When doing this (as described in the examples below) you should take care that **no interrupts occur between the wait loops and the following memory access**;
 the memory is guaranteed to be accessible only for a few cycles (less than Mode 2's length) just after a wait loop exits.
 
+:::important Memory access timing
+
+Keep in mind that all `ld`[^stack_timing] instructions access memory during their last cycle.
+
 :::
 
-## VRAM (memory area at $8000-$9FFF) is accessible during Modes 0-2
+The simplest solution is to [turn the LCD off], since that turns the PPU off also, and thus the CPU no longer competes to access video memory.
+However, this has a few different drawbacks:
 
-```
-Mode 0 - HBlank Period,
-Mode 1 - VBlank Period, and
-Mode 2 - Searching OAM Period
-```
+- The screen is blanked (using a whiter-than-white colour) while the LCD is off *and for the entire first frame* after turning it back on.
+  In particular, this will cause a white flash if the screen has been faded to white.
+- LCD-bound interrupts ([VBlank](<#INT $40 — VBlank interrupt>) and [STAT](<#INT $48 — STAT interrupt>)) will not trigger while the LCD is off; in particular, if tying music playback to the VBlank interrupt (which is desirable for several reasons) then music will skip unless this is somehow manually accounted for.
 
-A typical procedure that waits for accessibility of VRAM would be:
+## Accessing VRAM or GBC palettes
+
+:::tip
+
+In GBC Mode, consider using [VRAM DMA]!
+
+:::
+
+These are only locked during Mode 3 (Rendering).
+Note that [monochrome palettes] are not affected and *can* be modified even in the middle of rendering; [*Prehistorik Man* uses this](https://eldred.fr/blog/prehistorik/#intro-text) to draw the scrolling text before its title screen.
+
+Note that many games limit themselves to accessing those only during VBlank, but this is very wasteful:
+
+Best case | Worst case
+----------|------------
+<svg viewBox="0 0 456 154"><rect x=0 y=0 width=80 height=144 fill="#ffd966"/><rect x=80 y=0 width=172 height=144 fill="#ff8000"/><rect x=252 y=0 width=204 height=144 fill="#97d077"/><rect x=0 y=144 width=456 height=10 fill="#00ffff"/></svg> HBlank (green) totals 29376 dots = **7344** single-speed M-cycles | <svg viewBox="0 0 456 154"><rect x=0 y=0 width=80 height=144 fill="#ffd966"/><rect x=80 y=0 width=289 height=144 fill="#ff8000"/><rect x=369 y=0 width=87 height=144 fill="#97d077"/><rect x=0 y=144 width=456 height=10 fill="#00ffff"/></svg> HBlank (green) totals 12528 dots = **3132** single-speed M-cycles
+
+By comparison, VBlank (cyan) is always 4560 dots = **1140** single-speed M-cycles.
+Note also that the worst case would require 10 [OBJs] + Window on *each* scanline, which is highly unrealistic; in practice, HBlank infrequently falls below 20000 dots = **5000** single-speed M-cycles per frame.
+Also, keep in mind that OAM scan (yellow) provides an additional 11520 dots = **2880** single-speed M-cycles per frame on top of HBlank!
+
+Since both VBlank and HBlank are followed by OAM scan, we can check whether we are *currently* in either blanking period, and in the worst case we happen to check its very last cycle and immediately enter the 20-cycle OAM scan.
+
+Since HBlank is mode `%00` and VBlank is mode `%01`, checking the upper bit of the `STAT` mode matches both at the same time:
 
 ```rgbasm
-    ld   hl, $FF41     ; STAT Register
-.wait
-    bit  1, [hl]       ; Wait until Mode is 0 or 1
-    jr   nz, .wait
+.waitBlank
+    ldh a, [rSTAT] ; $FF41
+    and STAT_BUSY ; %0000_0010
+    jr nz, .waitBlank ; If we didn't witness either blanking mode, try again.
 ```
 
-Even if the procedure gets executed at the *end* of Mode 0 or 1, it is
-still safe to assume that VRAM can be accessed for a few more cycles
-because in either case the following period is Mode 2, which allows
-access to VRAM also. However, be careful about STAT interrupts or
-other interrupts that could cause the PPU to be back in Mode 3 by the
-time it returns. In CGB Mode an alternate method to write data to VRAM
-is to use the HDMA Function (FF51-FF55).
+...in the worst case, `STAT` is read on the last cycle of either, and thus the first four M-cycles of OAM scan are consumed by the `and` and (untaken) `jr`, leaving **16** M-cycles (**36** in double-speed mode) to safely access VRAM / CRAM.
+
+:::tip Alternative
+
+It is possible, although rarer, to use a `hl`-based loop instead:
+
+```rgbasm
+    ld hl, rSTAT
+.waitBlank
+    bit B_STAT_BUSY, [hl] ; bit 1, [hl]
+    jr nz, .waitBlank
+```
+
+This loop is tighter (**18** safe M-cycles, **38** in double-speed mode), but it is uncommon for `hl` not to be used right after, and `pop hl` would waste 3 cycles and fall below the `a`-based loop.
+
+:::
+
+### Nitrocopy
+
+A "Nitrocopy" (named after its inventor, nitro2k01) inverts the "knock before entering" paradigm into "try until witnessing success".
+It boils down to code like this:
+
+```rgbasm
+.retry
+    ld [hl], a ; Attempt to write...
+    cp [hl] ; ...check if it has gone through...
+    jr nz, .retry ; ...and keep trying if we can't confirm.
+```
+
+Here are some caveats with this method:
+
+- Each failed attempt triggers one or two false-positive "attempt to access VRAM has been blocked" warnings in debugging emulators, greatly diminishing their usefulness.
+- Writing to OAM while it's locked triggers [OAM corruption], so this should not be used to write to OAM on vulnerable consoles.
+- This only works because the write operation is idempotent, so this cannot be used to write to [`BGPD`/`OBPD`] when address auto-increment is enabled.
+- Since locked reads return \$FF, this cannot be used to reliably write the byte \$FF.
+- This only works for a single write, whereas a "locking" loop can usually fit around three writes.
+
+## Accessing OAM (\$FExx)
+
+:::tip
+
+Consider using [OAM DMA]!
+It copies all of OAM faster than the CPU can (even with the overhead of jumping to HRAM and returning).
+
+Keep in mind, however, that starting an OAM DMA mid-scanline can cause visual issues due to making the PPU read \$FF.
+
+:::
+
+Unlike the others, OAM *is* locked during OAM scan, thus a different strategy is required.
+The recommended way is to try syncing instead with the *start* of a blanking period (though VBlank duties are generally better left to the VBlank [interrupt handler]):
+
+```rgbasm
+    ld hl, rSTAT ; $FF41
+.waitNotBlank
+    bit B_STAT_BUSY, [hl]
+    jr z, .waitNotBlank
+.waitBlank
+    bit B_STAT_BUSY, [hl]
+    jr nz, .waitBlank
+    ; We are up to 6 cycles into HBlank here.
+```
+
+:::note Affected address range
+
+The entire \$FExx memory range is locked like this, which also affects the [unusable memory range] just past OAM even though the PPU does not access it.
+
+:::
+
+## Syncing to the LCD
 
 If you do not require any STAT interrupts, another way to synchronize to the
 start of Mode 0 is to disable all the individual STAT interrupts except Mode 0
@@ -51,42 +136,14 @@ per machine cycle), a copy from stack that takes
 9 cycles per 2 bytes can push 8 bytes (half a tile) in 144 dots, which
 fits within the worst case timing for mode 0+2.
 
-## OAM (memory area at $FE00-$FE9F) is accessible during Modes 0-1
+[^stack_timing]: `push` and `pop`'s memory access timings are more complicated, in part because they also access memory on different dots within their M-cycles.
 
-```
-Mode 0 - HBlank Period
-Mode 1 - VBlank Period
-```
-
-During those modes, OAM can be accessed directly or by doing a DMA
-transfer (FF46). Outside those modes, DMA out-prioritizes the PPU in
-accessing OAM, and the PPU will read $FF from OAM during that time.
-
-A typical procedure that waits for accessibility of OAM would be:
-
-```rgbasm
-    ld   hl, $FF41    ; STAT Register
-    ; Wait until Mode is -NOT- 0 or 1
-.waitNotBlank
-    bit  1, [hl]
-    jr   z, .waitNotBlank
-    ; Wait until Mode 0 or 1 -BEGINS- (but we know that Mode 0 is what will begin)
-.waitBlank
-    bit  1, [hl]
-    jr   nz, .waitBlank
-```
-
-The two wait loops ensure that Mode 0 (and Mode 1 if we are at the end
-of a frame) will last for a few clock
-cycles after completion of the procedure. If we need to wait for the VBlank period, it would be
-better to skip the whole procedure, and use a STAT interrupt instead. In any case,
-doing a DMA transfer is more efficient than writing to OAM directly.
-
-:::tip NOTE
-
-While the display is disabled, both VRAM and OAM are accessible.
-The downside is that the screen is blank (white) during this
-period, so disabling the display would be recommended only during
-initialization.
-
-:::
+[monochrome palettes]: <#LCD Monochrome Palettes>
+[OBJs]: <#Object Attribute Memory (OAM)>
+[turn the LCD off]: <#LCDC.7 — LCD enable>
+[VRAM DMA]: <#DMA Transfers to VRAM>
+[OAM corruption]: <#OAM Corruption Bug>
+[OAM DMA]: <#OAM DMA Transfer>
+[interrupt handler]: <#Interrupt handling>
+[`BGPD`/`OBPD`]: <#LCD Color Palettes (CGB only)>
+[unusable memory range]: <#FEA0–FEFF range>
