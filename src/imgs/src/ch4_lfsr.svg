@@ -1,5 +1,5 @@
 <!-- Do not put any blank lines, or all hell will break loose! -->
-<svg viewBox="0 0 322 60" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<svg class="diagram" viewBox="0 0 322 60" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style><![CDATA[
       .dashed { stroke-dasharray: 2; }

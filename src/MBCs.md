@@ -47,6 +47,38 @@ This section explains how MBCs (and mappers in general) work, why they are able 
 
 ### Cartridge board
 
+<!-- Style shared by both diagrams -->
+<style>
+	.diagram rect {
+		stroke: var(--fg, #000);
+	}
+	.diagram text {
+		fill: var(--fg, #000);
+		font-size: 7px;
+		dominant-baseline: middle;
+		text-anchor: middle;
+	}
+	.diagram .left  { text-anchor: start; }
+	.diagram .right { text-anchor: end; }
+	.label { stroke: var(--bg); stroke-width: .1px; }
+	.diagram .small   { font-size: 5px; }
+	.diagram .smaller { font-size: 3px; }
+	.diagram .gb-addr    { stroke: #e67; }
+	.diagram .extra-addr { stroke: #a37; }
+	.diagram .read       { stroke: #283; }
+	.diagram .write      { stroke: #cb4; }
+	.diagram .data       { stroke: #6ce; }
+	.diagram polyline, .diagram line, .diagram path, .diagram rect {
+		fill: none;
+		stroke: var(--fg, #000);
+		stroke-width: .25px;
+	}
+	.diagram rect   { stroke-width: .5px; }
+	.diagram .thick { stroke-width: 1px; }
+	.dashed { stroke-dasharray: 1; }
+	.ghost { stroke-opacity: .7; }
+</style>
+
 First, we must introduce how the Game Boy interacts with the components in the cartridge.
 
 Interestingly, a cartridge is pretty much a circuit board that directly extends the Game Boy; contrast this with a CD, for example, which is merely a passive disc that stores data.
