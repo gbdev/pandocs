@@ -60,84 +60,93 @@ impl Pandocs {
         is_out_of_repo: bool,
     ) -> Result<()> {
         // Process blocks.
-        let mut error_src = FileDiags::new(src_path, contents);
-        let mut replacer = replacing::Replacer::new(contents);
-        for captures in self.block_regex.captures_iter(contents) {
-            let match_span = error_src.make_span(captures.get_match().range());
+        loop {
+            let mut error_src = FileDiags::new(src_path, contents);
+            let mut replacer = replacing::Replacer::new(contents);
+            for captures in self.block_regex.captures_iter(contents) {
+                let match_span = error_src.make_span(captures.get_match().range());
 
-            let dest = replacer.replace(captures.get_match().range());
-            let opt_match = |idx| captures.get(idx).map(|m| m.as_str());
-            /* Capture map:
-             * 1 = indentation
-             * 2 = tag name
-             * 3 = tag contents (will be missing if empty)
-             * 4 = admonition type
-             * 5 = admonition title (optional)
-             * 6 = admonition contents (may be empty)
-             * 7 = admonition closing
-             */
-            let Some(indentation) = captures.get(1) else {
-                // Try to determine why the “real” regex failed to match.
-                let before_start = contents[..captures.get_match().range().start]
-                    .trim_end_matches(Pandocs::WHITESPACE);
-                let at_bol = before_start.is_empty() || before_start.ends_with(['\r', '\n']);
-                error_src.render(
-                    diagnostics::make_error(match_span.clone(), "Invalid block start").with_label(
-                        diagnostics::error_label(
-                            match_span.clone(),
-                            if at_bol {
-                                "could not find the corresponding end marker"
-                            } else {
-                                "this is not at the start of a line"
-                            },
-                        ),
-                    ),
-                );
-                continue;
-            };
-            let indentation = indentation.as_str();
+                let dest = replacer.replace(captures.get_match().range());
+                let opt_match = |idx| captures.get(idx).map(|m| m.as_str());
+                /* Capture map:
+                 * 1 = indentation
+                 * 2 = tag name
+                 * 3 = tag contents (will be missing if empty)
+                 * 4 = admonition type
+                 * 5 = admonition title (optional)
+                 * 6 = admonition contents (may be empty)
+                 * 7 = admonition closing
+                 */
+                let Some(indentation) = captures.get(1) else {
+                    // Try to determine why the “real” regex failed to match.
+                    let before_start = contents[..captures.get_match().range().start]
+                        .trim_end_matches(Pandocs::WHITESPACE);
+                    let at_bol = before_start.is_empty() || before_start.ends_with(['\r', '\n']);
+                    error_src.render(
+                        diagnostics::make_error(match_span.clone(), "Invalid block start")
+                            .with_label(diagnostics::error_label(
+                                match_span.clone(),
+                                if at_bol {
+                                    "could not find the corresponding end marker"
+                                } else {
+                                    "this is not at the start of a line"
+                                },
+                            )),
+                    );
+                    continue;
+                };
+                let indentation = indentation.as_str();
 
-            let render_block_error = |error: ChapterError, error_src: &mut FileDiags| {
-                error_src.render(
-                    diagnostics::make_error(match_span.clone(), error.err_msg).with_labels([
-                        diagnostics::error_label(
-                            error_src.make_span(error.label_byte_range),
-                            error.label_msg,
-                        ),
-                        diagnostics::secondary_label(match_span, "in this block"),
-                    ]),
-                );
-            };
+                let render_block_error = |error: ChapterError, error_src: &mut FileDiags| {
+                    error_src.render(
+                        diagnostics::make_error(match_span.clone(), error.err_msg).with_labels([
+                            diagnostics::error_label(
+                                error_src.make_span(error.label_byte_range),
+                                error.label_msg,
+                            ),
+                            diagnostics::secondary_label(match_span, "in this block"),
+                        ]),
+                    );
+                };
 
-            // TODO: `debug_assert` which captures matched..?
-            if let Some(tag_name) = captures.get(2) {
-                let body = &captures[3];
-                if let Err(mut error) = match tag_name.as_str() {
-                    "bits" => bit_descrs::render_bit_descr(dest, indentation, body),
-                    _ => Err(("unknown tag name", tag_name.range(), "must be `bits`").into()),
-                } {
-                    error.substr_adjust(contents, body);
+                // TODO: `debug_assert` which captures matched..?
+                if let Some(tag_name) = captures.get(2) {
+                    let body = &captures[3];
+                    if let Err(mut error) = match tag_name.as_str() {
+                        "bits" => bit_descrs::render_bit_descr(dest, indentation, body),
+                        _ => Err(("unknown tag name", tag_name.range(), "must be `bits`").into()),
+                    } {
+                        error.substr_adjust(contents, body);
 
-                    render_block_error(error, &mut error_src);
+                        render_block_error(error, &mut error_src);
+                    }
+                } else if let Some(admonition_type) = captures.get(4) {
+                    if let Err(error) = admonitions::render_admonition(
+                        dest,
+                        indentation,
+                        &captures[7],
+                        admonition_type.as_str(),
+                        opt_match(5),
+                        &captures[6],
+                        contents,
+                    ) {
+                        render_block_error(error, &mut error_src);
+                    }
+                } else {
+                    unreachable!(); // One of the regex's two arms must have matched.
                 }
-            } else if let Some(admonition_type) = captures.get(4) {
-                if let Err(error) = admonitions::render_admonition(
-                    dest,
-                    indentation,
-                    &captures[7],
-                    admonition_type.as_str(),
-                    opt_match(5),
-                    &captures[6],
-                    contents,
-                ) {
-                    render_block_error(error, &mut error_src);
-                }
-            } else {
-                unreachable!(); // One of the regex's two arms must have matched.
             }
-        }
-        if let Some(new_contents) = replacer.finish() {
-            *contents = new_contents;
+
+            // If at least one replacing operation occurred, re-scan.
+            // This ensures that we process any blocks thusly introduced until reaching a fix-point.
+            //
+            // Instead, we could try processing one kind of block and then make a second pass for other blocks,
+            // but that presumes a specific nesting hierarchy and does not improve performance since `regex` is fast.
+            if let Some(new_contents) = replacer.finish() {
+                *contents = new_contents;
+            } else {
+                break;
+            }
         }
 
         // Process internal anchor links.
