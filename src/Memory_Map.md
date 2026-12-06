@@ -42,6 +42,7 @@ Start   | End    | First appeared | Group
  \$FF72 | \$FF75 |       CGB      | [Undocumented registers](<#Undocumented registers>)
  
 Reads from any address not listed here will return \$FF, and writes will be ignored.
+Likewise, any register's undocumented bits read `1` and cannot be written to.
 
 ## VRAM memory map
 
