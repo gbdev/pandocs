@@ -65,21 +65,20 @@ In other words, eight serial clock cycles after starting a transfer (by setting 
 
 ## INT $60 — Joypad interrupt
 
-The Joypad interrupt [is requested] when any of [`JOYP`](<#FF00 — JOYP: Joypad>)'s bits 0-3 change
-from High to Low. This happens when a button is
-pressed (provided that the action/direction buttons are enabled by
-bit 5/4, respectively), however, due to switch bounce, one or more High to Low
-transitions are usually produced when pressing a button.
+The joypad interrupt [is requested] when the number of pressed buttons becomes non-zero.
+As with [reading the joypad state] in general, `JOYP` bit 4 or 5 must be `0` to enable reading the state of the corresponding keys.
+This also means that with a button held down, changing the corresponding `JOYP` selection bit to `0` will also trigger the interrupt.
 
 ### Using the joypad interrupt
 
-This interrupt is useful to identify button presses if we have only selected
-either action (bit 5) or direction (bit 4), but not both.
-If both are selected and, for example, a bit is already held Low by an action button,
-pressing the corresponding direction button would
-make no difference. The only meaningful purpose of the Joypad
-interrupt would be to terminate the STOP (low power) standby state. GBA SP,
-because of the different buttons used, seems to not be affected by
-switch bounce.
+Configure `JOYP` bits 4-5 before enabling the interrupt to avoid having a held-down button cause a spurious interrupt.
+
+Selecting both the buttons and direction keys at once may seem to work to detect "any key", but it will not work reliably because a held down button will mask the direction that shares the same bit, and vice-versa.
+This interrupt only works reliably when selecting either the buttons or direction keys.
+
+Noisy button state transitions caused by e.g. switch bounce or dirty contacts can result in multiple interrupt requests occuring during a single button press by the user.
+
+GBA SP, because of the different buttons used, seems to not be affected by switch bounce.
 
 [is requested]: <#FF0F — IF: Interrupt flag>
+[reading the joypad state]: <#Joypad Input>
