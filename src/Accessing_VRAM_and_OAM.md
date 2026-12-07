@@ -85,7 +85,7 @@ It boils down to code like this:
     jr nz, .retry ; ...and keep trying if we can't confirm.
 ```
 
-Here are some caveats with this method:
+While this method is simpler and more reliable (it works regardless of interrupts), it also has several caveats:
 
 - Each failed attempt triggers one or two false-positive "attempt to access VRAM has been blocked" warnings in debugging emulators, greatly diminishing their usefulness.
 - Writing to OAM while it's locked triggers [OAM corruption], so this should not be used to write to OAM on vulnerable consoles.
