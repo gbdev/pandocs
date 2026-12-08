@@ -66,7 +66,7 @@ In other words, eight serial clock cycles after starting a transfer (by setting 
 ## INT $60 — Joypad interrupt
 
 The joypad interrupt [is requested] when the number of pressed buttons becomes non-zero.
-As with [reading the joypad state] in general, `JOYP` bit 4 or 5 must be `0` to enable reading the state of the corresponding keys.
+Only buttons currently routed to the lower nibble of [`JOYP`] are considered; in particular, if \$30 was last written, this interrupt cannot be requested.
 This also means that with a button held down, changing the corresponding `JOYP` selection bit to `0` will also trigger the interrupt.
 
 ### Using the joypad interrupt
