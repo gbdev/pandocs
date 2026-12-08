@@ -73,7 +73,7 @@ This also means that with a button held down, changing the corresponding `JOYP` 
 
 Configure `JOYP` bits 4-5 before enabling the interrupt to avoid having a held-down button cause a spurious interrupt.
 
-Selecting both the buttons and direction keys at once may seem to work to detect "any key", but it will not work reliably because a held down button will mask the direction that shares the same bit, and vice-versa.
+Selecting both the buttons and direction keys together (writing \$00 to `JOYP`) works for "any key", but keep in mind that one direction and one button will share the same bit.
 This interrupt only works reliably when selecting either the buttons or direction keys.
 
 Noisy button state transitions caused by e.g. switch bounce or dirty contacts can result in multiple interrupt requests occuring during a single button press by the user.
