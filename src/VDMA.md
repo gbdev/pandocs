@@ -73,7 +73,7 @@ Quirks:
 
 - Starting a HDMA during HBlank immediately performs the first copy.
 - Starting a HDMA while the LCD is off immediately performs one copy, and no more until the LCD is turned back on.
-- Transfers cannot occur while the CPU is [halted], and will be resumed only when the CPU resumes execution ([test rom](https://github.com/alloncm/MagenTests#vram-dma-hblank-mode)).
+- Transfers cannot occur while the CPU is [halted], and will be resumed only when the CPU resumes execution ([test rom][hdma_halt] and [related tests][gambatte_hdma]).
 
 After the last copy, reads from `VDMA_LEN` return \$FF.
 However, while the transfer is ongoing, reading from `VDMA_LEN` returns the remaining length (divided by 16, minus 1) and bit 7 reset.
@@ -99,5 +99,7 @@ TODO: what state does the boot ROM leave them at?
 [gdma_cont]: https://github.com/LIJI32/SameSuite/blob/f15645fb049a47ea235f6d2c9a033e72d8087901/dma/gbc_dma_cont.asm
 [`VBK`]: <#FF4F — VBK (CGB Mode only): VRAM bank>
 [halted]: <#Using the HALT Instruction>
+[hdma_halt]: https://github.com/alloncm/MagenTests#vram-dma-hblank-mode
+[gambatte_hdma]: https://github.com/sinamas/gambatte/commit/35d2db5be3a1407194ee163e16a512f31d8828ef#diff-530ad7fa26029a1e58b19f71ef67adb65bd3d402108fe967cf7d87f92f8f4048
 [current CPU speed]: <#FF4D — SPD (CGB Mode only): Prepare speed switch>
 [interrupt]: #Interrupts
