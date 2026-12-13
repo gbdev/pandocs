@@ -6,6 +6,20 @@ These two registers specify the on-screen coordinates of [the Window]'s top-left
 
 The Window is visible (if enabled) when `WX` and `WY` are in the range \[0; 166\] and \[0; 143\] respectively.
 Values `WX`=7, `WY`=0 place the Window at the top left of the screen, completely covering the background.
+The content of the Window is not scrollable; it is always displayed starting at the top-left tile of its tile map, and it shares the same [Tile Data Table](<#VRAM Tile Data>) as the Background.
+
+Whether the Window is displayed can be toggled using
+[Window enable bit], though in Non-CGB mode this bit is only
+functional as long as [LCDC bit 0](<#LCDC.0 — BG and Window enable/priority>) is set.
+Enabling the Window makes [Mode 3](<#PPU modes>) slightly longer on scanlines where it's visible.
+
+:::tip Window Internal Line Counter
+
+The window keeps an internal line counter that's functionally similar to [`LY`], and increments alongside it. However, it only gets incremented when the window is visible, as described [here](<#Window rendering criteria>).
+
+This line counter determines what window line is to be rendered on the current scanline.
+
+:::
 
 ## Window mid-frame behavior
 

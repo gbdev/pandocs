@@ -50,7 +50,14 @@ required memory space, and it is the main mechanism that helps work around the
 paltry 8 KiB of video RAM.
 
 The background can be made to scroll as a whole, writing to two
-hardware registers. This makes scrolling very cheap.
+hardware registers ([SCY and SCX](<#FF42–FF43 — SCY, SCX: Background viewport Y position, X position>)),
+which specify the origin of the visible 160×144 pixel area within the total 256×256 pixel
+background map. This makes scrolling very cheap. The visible area wraps around the
+background map: when part of it goes beyond the map edge, it starts displaying the
+opposite side of the map.
+
+In Non-CGB mode, the Background (and the Window) can be disabled using
+[LCDC bit 0](<#LCDC.0 — BG and Window enable/priority>).
 
 ### Window
 
