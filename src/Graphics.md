@@ -57,6 +57,7 @@ hardware registers. This makes scrolling very cheap.
 The window is sort of a second background layer on top of the background.
 It is fairly limited: it has no transparency, it's always a
 rectangle and only the position of the top-left pixel can be controlled.
+The window uses the same tile data as the background.
 
 Possible usage include a fixed status bar in an otherwise scrolling game (e.g.
 _Super Mario Land 2_).
