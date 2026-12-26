@@ -92,9 +92,7 @@ Besides the Background, there is also a Window overlaying it.
 The content of the Window is not scrollable; it is always
 displayed starting at the top left tile of its tile map. The only way to adjust the Window
 is by modifying its position on the screen, which is done via the WX and WY registers. The screen
-coordinates of the top left corner of the Window are (WX-7,WY). The tiles
-for the Window are stored in the Tile Data Table. Both the Background
-and the Window share the same Tile Data Table.
+coordinates of the top left corner of the Window are (WX-7,WY).
 
 Whether the Window is displayed can be toggled using
 [LCDC bit 5](<#LCDC.5 — Window enable>). But in Non-CGB mode this bit is only
